@@ -18,7 +18,7 @@ android {
 
 
     defaultConfig {
-        applicationId "com.eyedeadevelopment.flutterttsexample"
+        applicationId "com.eyedeadevelopment.flutterttsplusexample"
         minSdkVersion 23
         targetSdkVersion 35
         versionCode 1

@@ -1,8 +1,38 @@
-# Text To Speech
+# flutter_tts_plus
 
-[![pub package](https://img.shields.io/pub/v/flutter_tts.svg?style=for-the-badge&colorB=green)](https://pub.dartlang.org/packages/flutter_tts)
+A Flutter text-to-speech plugin for Android, iOS, macOS, web, and Windows.
 
-A flutter text to speech plugin (Swift,Kotlin)
+## Differences from flutter_tts
+
+This MIT-licensed fork is based on version 4.2.5 of the original
+[flutter_tts project](https://github.com/dlutton/flutter_tts) by Daniel Lutton
+and its contributors.
+
+| Area | flutter_tts 4.2.5 | flutter_tts_plus 1.0.0 |
+| --- | --- | --- |
+| Dart package and entry point | `package:flutter_tts/flutter_tts.dart` | `package:flutter_tts_plus/flutter_tts_plus.dart` |
+| Dart API and supported platforms | `FlutterTts` on Android, iOS, macOS, web, and Windows | Same |
+| iOS and macOS installation | CocoaPods | Swift Package Manager and CocoaPods |
+| Platform method channel | `flutter_tts` | Same, for compatibility with existing channel integrations and mocks |
+| Flutter and Dart versions | See the upstream release constraints | Flutter 3.41+ and Dart 3.11+ |
+
+### Migrate an existing app
+
+1. Replace `flutter_tts` in `pubspec.yaml` with `flutter_tts_plus: ^1.0.0` and run `flutter pub get`.
+2. Change your import to `import 'package:flutter_tts_plus/flutter_tts_plus.dart';`. Continue using the `FlutterTts` class and its existing methods.
+
+### Use Swift Package Manager on iOS and macOS
+
+Flutter 3.24 introduced experimental Swift Package Manager support. This
+package uses Flutter's generated `FlutterFramework` dependency, which requires
+Flutter 3.41 or later. The plugin's native deployment targets are iOS 13 and
+macOS 10.15. Follow your installed Flutter SDK's deployment requirements if
+they are higher. [Flutter's Swift Package Manager guide](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)
+
+Run `flutter config --enable-swift-package-manager` if Swift Package Manager is
+disabled in your Flutter SDK. Flutter adds the plugin package when it builds
+your app. Apps configured for CocoaPods can continue to use the provided
+podspecs.
 
 ## Features
 
@@ -19,7 +49,7 @@ A flutter text to speech plugin (Swift,Kotlin)
 - [x] Android, iOS, Web & macOS
   - [x] is language available
 - [x] Android, iOS, Web
-  - [x] speech marks (requires iOS 7+, Android 26+, and default voice engine for web)
+  - [x] speech marks (requires Android 26+, and default voice engine for web)
 - [x] Android, iOS
   - [x] synthesize to file (requires iOS 13+)
 - [x] Android, iOS, Web, & Windows
@@ -40,17 +70,9 @@ A flutter text to speech plugin (Swift,Kotlin)
 
 ## Usage
 
-## macOS
-
-```bash
-OSX version: 10.15
-```
-
-[Example App](https://github.com/dlutton/flutter_tts/tree/macOS_app) from the macOS_app branch
-
 ## Web
 
-[Website](https://dlutton.github.io/flutter_tts) from the example directory.
+Run the [example app](example/) on a web device to try speech synthesis.
 
 **Progress updates on Web**
 
@@ -58,25 +80,13 @@ Progress updates are only supported for native speech synsthesis. Use the defaul
 
 ## Android
 
-Change the minimum Android sdk version to 21 (or higher) in your `android/app/build.gradle` file.
+Change the minimum Android sdk version to 24 (or higher) in your `android/app/build.gradle` file.
 
 ```groovy
-minSdkVersion 21
+minSdkVersion 24
 ```
 
-**Update the Kotlin Gradle Plugin Version**
-
-Change the verision of the Kotlin Gradle plugin to `1.9.10`. <br>
-If your project was created with a version of Flutter before 3.19, go to the `android/build.gradle` file and update the `ext.kotlin_version`:
-```groovy
-ext.kotlin_version = '1.9.10'
-```
-
-Otherwise go to `android/settings.gradle` and update the verion of the plugin `org.jetbrains.kotlin.android`:
-```groovy
-id "org.jetbrains.kotlin.android" version "1.9.10" apply false
-```
-
+The plugin uses Kotlin 2.2.20 and Android Gradle Plugin 8.13.
 
 Apps targeting Android 11 that use text-to-speech should
 declare [`TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE`](https://developer.android.com/reference/android/speech/tts/TextToSpeech.Engine#INTENT_ACTION_TTS_SERVICE)
@@ -100,26 +110,12 @@ await flutterTts.pause()
 
 ## iOS
 
-There's a known issue with integrating plugins that use Swift into a Flutter project created with the Objective-C template. [Flutter#16049](https://github.com/flutter/flutter/issues/16049)
-
-[Example](https://github.com/dlutton/flutter_tts/blob/master/example/lib/main.dart)
-
-To use this plugin :
-
-- add the dependency to your [pubspec.yaml](https://github.com/dlutton/flutter_tts/blob/master/example/pubspec.yaml) file.
-
-```yaml
-  dependencies:
-    flutter:
-      sdk: flutter
-    flutter_tts:
-```
-
-- instantiate FlutterTts
+The [example app](example/lib/main.dart) shows how to create a `FlutterTts` instance.
 
 ```dart
-FlutterTts flutterTts = FlutterTts();
+import 'package:flutter_tts_plus/flutter_tts_plus.dart';
 
+final flutterTts = FlutterTts();
 ```
 
 To set shared audio [instance](https://developer.apple.com/documentation/avfoundation/avaudiosession/1616504-sharedinstance) (iOS only):

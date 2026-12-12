@@ -1,4 +1,25 @@
-# ChangeLog
+# Changelog
+
+## 1.0.0
+
+### Differences from flutter_tts
+
+First release of `flutter_tts_plus`, based on the MIT-licensed
+[flutter_tts 4.2.5 project](https://github.com/dlutton/flutter_tts) by Daniel
+Lutton and its contributors.
+
+| Area | flutter_tts 4.2.5 | flutter_tts_plus 1.0.0 |
+| --- | --- | --- |
+| Package | `flutter_tts` | `flutter_tts_plus` |
+| iOS and macOS installation | CocoaPods | Swift Package Manager and CocoaPods |
+| Dart API and method channel | `FlutterTts` and `flutter_tts` | Same |
+| Flutter and Dart versions | See the upstream release constraints | Flutter 3.41+ and Dart 3.11+ |
+
+- Added Swift package manifests for iOS and macOS. Both package managers share the same Swift sources.
+- Flutter 3.24 introduced experimental Swift Package Manager support. The `FlutterFramework` package used by this release requires Flutter 3.41+.
+- To migrate, replace the dependency with `flutter_tts_plus: ^1.0.0`, import `package:flutter_tts_plus/flutter_tts_plus.dart`, and run `flutter pub get`.
+
+## Upstream release history
 
 ## 4.2.5
 

@@ -1,7 +1,9 @@
-name: flutter_tts
-description: A flutter plugin for Text to Speech.  This plugin is supported on iOS, macOS, Android, Web, & Windows.
-version: 4.2.5
-homepage: https://github.com/dlutton/flutter_tts
+name: flutter_tts_plus
+description: Text-to-speech for Flutter on Android, iOS, macOS, web, and Windows, with Swift Package Manager and CocoaPods support.
+version: 1.0.0
+homepage: https://github.com/ahmedashraf344/flutter_tts_plus
+repository: https://github.com/ahmedashraf344/flutter_tts_plus
+issue_tracker: https://github.com/ahmedashraf344/flutter_tts_plus/issues
 
 dependencies:
   flutter:
@@ -13,23 +15,25 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.eyedeadevelopment.fluttertts
-        pluginClass: FlutterTtsPlugin
+        package: com.eyedeadevelopment.flutterttsplus
+        pluginClass: FlutterTtsPlusPlugin
       ios:
-        pluginClass: FlutterTtsPlugin
+        pluginClass: FlutterTtsPlusPlugin
       macos:
-        pluginClass: FlutterTtsPlugin
+        pluginClass: FlutterTtsPlusPlugin
       windows:
-        pluginClass: FlutterTtsPlugin
+        pluginClass: FlutterTtsPlusPlugin
         supportedVariants:
           - uwp
           - win32
       web:
-        pluginClass: FlutterTtsPlugin
-        fileName: flutter_tts_web.dart
+        pluginClass: FlutterTtsPlusPlugin
+        fileName: flutter_tts_plus_web.dart
 
 environment:
-  sdk: ">=3.4.0 <4.0.0"
-  flutter: ">=1.22.0"
+  sdk: ^3.11.0
+  flutter: ">=3.41.0"
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   lints: ^3.0.0

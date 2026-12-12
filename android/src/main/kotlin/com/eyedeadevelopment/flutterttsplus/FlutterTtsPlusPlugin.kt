@@ -1,4 +1,4 @@
-package com.eyedeadevelopment.fluttertts
+package com.eyedeadevelopment.flutterttsplus
 
 import android.content.ContentValues
 import android.content.Context
@@ -31,8 +31,8 @@ import java.util.MissingResourceException
 import java.util.UUID
 
 
-/** FlutterTtsPlugin  */
-class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
+/** FlutterTtsPlusPlugin  */
+class FlutterTtsPlusPlugin : MethodCallHandler, FlutterPlugin {
     private var handler: Handler? = null
     private var methodChannel: MethodChannel? = null
     private var speakResult: Result? = null
@@ -217,7 +217,7 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
     private val onInitListenerWithCallback: TextToSpeech.OnInitListener =
         TextToSpeech.OnInitListener { status ->
             // Handle pending method calls (sent while TTS was initializing)
-            synchronized(this@FlutterTtsPlugin) {
+            synchronized(this@FlutterTtsPlusPlugin) {
                 ttsStatus = status
                 for (call in pendingMethodCalls) {
                     call.run()
@@ -248,7 +248,7 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
     private val onInitListenerWithoutCallback: TextToSpeech.OnInitListener =
         TextToSpeech.OnInitListener { status ->
             // Handle pending method calls (sent while TTS was initializing)
-            synchronized(this@FlutterTtsPlugin) {
+            synchronized(this@FlutterTtsPlusPlugin) {
                 ttsStatus = status
                 for (call in pendingMethodCalls) {
                     call.run()
@@ -275,7 +275,7 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
 
     override fun onMethodCall(call: MethodCall, result: Result) {
         // If TTS is still loading
-        synchronized(this@FlutterTtsPlugin) {
+        synchronized(this@FlutterTtsPlusPlugin) {
             if (ttsStatus == null) {
                 // Suspend method call until the TTS engine is ready
                 val suspendedCall = Runnable { onMethodCall(call, result) }
@@ -310,7 +310,7 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
                 }
                 val b = speak(text, focus)
                 if (!b) {
-                    synchronized(this@FlutterTtsPlugin) {
+                    synchronized(this@FlutterTtsPlusPlugin) {
                         val suspendedCall = Runnable { onMethodCall(call, result) }
                         pendingMethodCalls.add(suspendedCall)
                     }

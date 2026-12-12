@@ -10,7 +10,7 @@ import 'interop_types.dart';
 
 enum TtsState { playing, stopped, paused, continued }
 
-class FlutterTtsPlugin {
+class FlutterTtsPlusPlugin {
   static const String platformChannel = "flutter_tts";
   static late MethodChannel channel;
   bool awaitSpeakCompletion = false;
@@ -30,7 +30,7 @@ class FlutterTtsPlugin {
   static void registerWith(Registrar registrar) {
     channel =
         MethodChannel(platformChannel, const StandardMethodCodec(), registrar);
-    final instance = FlutterTtsPlugin();
+    final instance = FlutterTtsPlusPlugin();
     channel.setMethodCallHandler(instance.handleMethodCall);
   }
 
@@ -40,7 +40,7 @@ class FlutterTtsPlugin {
   Timer? t;
   bool supported = false;
 
-  FlutterTtsPlugin() {
+  FlutterTtsPlusPlugin() {
     try {
       utterance = SpeechSynthesisUtterance();
       _listeners();
@@ -173,7 +173,7 @@ class FlutterTtsPlugin {
       default:
         throw PlatformException(
             code: 'Unimplemented',
-            details: "The flutter_tts plugin for web doesn't implement "
+            details: "The flutter_tts_plus plugin for web doesn't implement "
                 "the method '${call.method}'");
     }
   }

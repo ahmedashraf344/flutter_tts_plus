@@ -2,7 +2,7 @@ import FlutterMacOS
 import Foundation
 import AVFoundation
 
-public class FlutterTtsPlugin: NSObject, FlutterPlugin, AVSpeechSynthesizerDelegate {
+public class FlutterTtsPlusPlugin: NSObject, FlutterPlugin, AVSpeechSynthesizerDelegate {
   final var iosAudioCategoryKey = "iosAudioCategoryKey"
   final var iosAudioCategoryOptionsKey = "iosAudioCategoryOptionsKey"
   
@@ -34,7 +34,7 @@ public class FlutterTtsPlugin: NSObject, FlutterPlugin, AVSpeechSynthesizerDeleg
 
   public static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(name: "flutter_tts", binaryMessenger: registrar.messenger)
-    let instance = FlutterTtsPlugin(channel: channel)
+    let instance = FlutterTtsPlusPlugin(channel: channel)
     registrar.addMethodCallDelegate(instance, channel: channel)
   }
 
