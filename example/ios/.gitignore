@@ -40,4 +40,6 @@ Icon?
 /ServiceDefinitions.json
 
 Pods/
-/Flutter/ephemeral/
+/Flutter/ephemeral/*
+!/Flutter/ephemeral/flutter_lldb_helper.py
+!/Flutter/ephemeral/flutter_lldbinit
